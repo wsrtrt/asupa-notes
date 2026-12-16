@@ -534,6 +534,29 @@
 
   <!-- ==================== TAB 3: キャラ別立ち回り ==================== -->
   <section id="panel-chars" class="panel">
+    <div class="card">
+      <h2>協力時の相対評価</h2>
+      <p class="sub">同じ役割の5人平均を0とした差（ポイント）。昇級前の振り込み調整と味方への合流を追加。育成Lv5、味方2組で各500試合。±は勝率差の概算95%誤差幅です。</p>
+      <p>ジャスミンの勝率は既存方針比で+3.0±3.9ポイント。改善したかは未確認です。カイセイは育成の早さが目立ち、第7ラウンド末の合計★7以上到達率がサポート平均を14.2ポイント上回りました。</p>
+      <details><summary>前衛・サポート各5人を比較する</summary>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>役割</th><th>候補</th><th>勝率差</th><th>★7到達率差</th></tr></thead>
+          <tbody>
+            <tr><td>前衛</td><td>ミサキ</td><td class="num">+8.9 ±2.5</td><td class="num">+2.6</td></tr>
+            <tr><td>前衛</td><td>真夢梓</td><td class="num">+3.1 ±2.7</td><td class="num">+6.3</td></tr>
+            <tr><td>前衛</td><td>ルル</td><td class="num">-1.3 ±2.7</td><td class="num">-3.2</td></tr>
+            <tr><td>前衛</td><td>橘シェリー</td><td class="num">-4.6 ±2.7</td><td class="num">-1.8</td></tr>
+            <tr><td>前衛</td><td>ジャスミン</td><td class="num">-6.1 ±2.7</td><td class="num">-4.0</td></tr>
+            <tr><td>サポート</td><td>ルル</td><td class="num">+6.6 ±2.7</td><td class="num">-6.1</td></tr>
+            <tr><td>サポート</td><td>レン</td><td class="num">+5.7 ±2.7</td><td class="num">-3.6</td></tr>
+            <tr><td>サポート</td><td>桜羽エマ</td><td class="num">-1.9 ±2.7</td><td class="num">-0.4</td></tr>
+            <tr><td>サポート</td><td>遠野ハンナ</td><td class="num">-2.8 ±2.7</td><td class="num">-4.1</td></tr>
+            <tr><td>サポート</td><td>カイセイ</td><td class="num">-7.5 ±2.8</td><td class="num">+14.2</td></tr>
+          </tbody>
+        </table></div>
+        <p class="sub">前衛の味方はエマ・カイセイ・レン、またはハンナ・サイクス・レン。サポートの味方はミサキ・ジャスミン・真夢梓、またはシェリー・ミサキ・サイクス。候補を1番手に固定して比較した試算です。実戦での再現性は未確認です。</p>
+      </details>
+    </div>
     <div class="char-selector" id="charSelector"></div>
     <div id="charDetail"></div>
   </section>
@@ -642,9 +665,9 @@
 
       <div class="card">
         <h2>💰 コイン経済・振り込み4戦略のトレードオフ（R07末・5,000試行）</h2>
-        <p class="sub">再抽選1回あり（協力Lv5解放環境）。単純な1強極振りは手がかり<code>★&gt;=7</code>率を落とすが、<strong>サポ1人がチップ『ATM』を所持</strong>すると全指標パレート最適！</p>
+        <p class="sub"><strong>86.6%は第7ラウンド末のチーム合計★7以上到達率です。</strong> 再抽選1回の経済モデルで、クリア勝率は測っていません。</p>
         <table>
-          <thead><tr><th>経済戦略</th><th class="num">★&gt;=7率</th><th class="num">R07 Lv3率</th><th class="num">総金ﾁｯﾌﾟ</th><th class="num">サポ2 ★/金</th></tr></thead>
+          <thead><tr><th>経済戦略</th><th class="num">合計★7以上到達率</th><th class="num">R07 Lv3率</th><th class="num">総金ﾁｯﾌﾟ</th><th class="num">サポ2 ★/金</th></tr></thead>
           <tbody>
             <tr><td>① 均等独立（振込0）</td><td class="num">86.5%</td><td class="num" style="color:var(--red);">21.5%</td><td class="num">6.02</td><td class="num">2.01 / 1.71</td></tr>
             <tr><td>② 1強極振り（振込57c）</td><td class="num" style="color:var(--amber);">76.0%</td><td class="num">56.4%</td><td class="num">5.48</td><td class="num">1.55 / 1.03</td></tr>
@@ -1026,7 +1049,7 @@ renderJunc();
 const CHAR_DATA = [
   {
     key: 'misaki', name: 'ミサキ', title: '太刀使い (0/2/9・潜在済)', role: '前衛・エース火力',
-    lift: '前衛 69.2% ±2.0%', base: '56.6%', attr: 'マーク＋ヒール 73.2% / ヒール＋エナジー 72.0%', uf: '白い鳥',
+    lift: '前衛平均比 +8.9 pt', base: '56.6%', attr: 'マーク＋ヒール 73.2% / ヒール＋エナジー 72.0%', uf: '白い鳥',
     trap: 'HP6以下＆盾なしで反撃持ちに突っ込んでスタン → 全剣気ロスト（ATK-5）で看守確殺率が半減！回避53.3%を活かして剣気を溜める。',
     steps: [
       'デフォルト移動力は+0だが戦闘後も残り歩数で移動続行可！道中で剣気とコインを稼ぎつつR07までにスターLv3(攻+1/移+2・コスト上限6)を目指す。',
@@ -1041,7 +1064,7 @@ const CHAR_DATA = [
   },
   {
     key: 'mamushi', name: '真夢梓（まむし）', title: '水海のミズチ (2/1/9・潜在なし)', role: 'カード配布＆真龍サブ火力',
-    lift: '前衛 68.1% ±2.0%', base: '55.4%', attr: 'ヒール＋エナジー 66.2% / マーク＋エナジー 65.8%', uf: '花の髪飾り / 白い鳥',
+    lift: '前衛平均比 +3.1 pt', base: '55.4%', attr: 'ヒール＋エナジー 66.2% / マーク＋エナジー 65.8%', uf: '花の髪飾り / 白い鳥',
     trap: '① 序盤の耐久が薄く反撃＋追撃で落ちやすい。② 実戦では味方と5マス以内に合流しにくく覚醒8が遅れやすい！',
     steps: [
       '真龍になるまで四隅へ行かず、中央4分岐（N6/SH1/TP2/TP3）〜汎用S3に居座る（初期12コインを活かして最速Lv1）。',
@@ -1056,7 +1079,7 @@ const CHAR_DATA = [
   },
   {
     key: 'jasmine', name: 'ジャスミン', title: 'ロボメイド (1/0/9・潜在済)', role: '大器晩成・歩数タンクアタッカー',
-    lift: '前衛 56.3% ±2.2%', base: '45.0%', attr: 'マーク＋ヒール 61.0% / マーク＋エナジー 60.2%', uf: '魔法のほうき / 白い鳥',
+    lift: '前衛平均比 -6.1 pt', base: '45.0%', attr: 'マーク＋ヒール 61.0% / マーク＋エナジー 60.2%', uf: '魔法のほうき / 白い鳥',
     trap: '基礎DEF 0・デフォルト移動+0の序盤に、低HP＆脅威敵6マス以内で思考停止の『オーバードライブ』(DEF-3)を撃って即死！危険時は1T自重し疾走マス(CT-2)を狙う。',
     steps: [
       'デフォルト移動力は+0。最速でスターLv1(攻+1/移+1)→Lv3(攻+1/移+2)へ到達させ、戦闘後移動続行を活かして累計歩数と与ダメを爆発させる！',
@@ -1071,7 +1094,7 @@ const CHAR_DATA = [
   },
   {
     key: 'lulu', name: 'ルル', title: 'スライムガール (2/2/9・潜在想定)', role: '回復・耐久サポート',
-    lift: 'サポート 63.2% ±2.1%', base: '62.4%', attr: 'スターライト＋マーク 79.0% / ヒール＋エナジー 77.2%', uf: '花の髪飾り / 白い鳥',
+    lift: 'サポート平均比 +6.6 pt', base: '62.4%', attr: 'スターライト＋マーク 79.0% / ヒール＋エナジー 77.2%', uf: '花の髪飾り / 白い鳥',
     trap: 'ターン終了時にヒールは半減（切り捨て）し、気絶1回で全ロストする。HP7以下は無理殴りせず、潜在ミニスライムと移動-3で味方を守る！',
     steps: [
       '負傷した味方へのヒールと3マス以内に設置するミニスライムを使い分ける。',
@@ -1086,7 +1109,7 @@ const CHAR_DATA = [
   },
   {
     key: 'haiqing', name: 'カイセイ', title: 'デスティニーガール (1/1/10・潜在済)', role: '経済エンジン＆運命配布サポ',
-    lift: 'サポート 51.7% ±2.2%', base: '39.1%', attr: 'マーク＋ヒール 55.6% / ヒール＋エナジー 52.6%', uf: '魔法のほうき',
+    lift: 'サポート平均比 -7.5 pt', base: '39.1%', attr: 'マーク＋ヒール 55.6% / ヒール＋エナジー 52.6%', uf: '魔法のほうき',
     trap: '振り込みせず個人プレイに走るとチーム勝率が低下。フェイト・エコーを雑魚に空打ちすると『運命の導き』が腐る！',
     steps: [
       '初期12コイン＋育成Lv1『スターLv1到達時にコイン+10』(1080p確定!) で実質5cでLv1到達！ショップ訪問ごと（1訪問1回5c）にエースへ振込。',
@@ -1101,7 +1124,7 @@ const CHAR_DATA = [
   },
   {
     key: 'ren', name: 'レン', title: 'ゲームマスター (2/1/8・潜在済)', role: '味方を守る盾役',
-    lift: 'サポート 61.7% ±2.1%', base: '49.8%', attr: 'スターライト＋マーク 63.6% / ヒール＋エナジー 61.8%', uf: '魔法のほうき / 花の髪飾り',
+    lift: 'サポート平均比 +5.7 pt', base: '49.8%', attr: 'スターライト＋マーク 63.6% / ヒール＋エナジー 61.8%', uf: '魔法のほうき / 花の髪飾り',
     trap: '素HP 8（スターLv1到達で10）と序盤が薄いため、自分が無防備に前へ出て先に倒れるとチーム全体の0デス保険が切れる！',
     steps: [
       'HP50%以下の味方へ『子供の特権』(CD3)を撃ち、味方＆自分の双方へ「1ドロー＋盾-99＋潜在反撃1回」を同時展開！',
@@ -1131,7 +1154,7 @@ function renderChars() {
   document.getElementById('charDetail').innerHTML = `
     <div class="card">
       <h2>🎯 ${c.name} <span class="pill p-blue">${c.title}</span> <span class="pill p-green">${c.lift}</span></h2>
-      <p class="sub">前衛はエマ・カイセイ・レン、サポートはミサキ・ジャスミン・真夢梓と組んだ場合。比較は各2,000試合、±は概算95%信頼区間。属性・チップ比較は別条件で、高レア・基礎ステ優先のチップ評価では味方が異なる場合があります。指定外の属性取得は最大5.4%。僅差の順位は参考値です。</p>
+      <p class="sub">表示値は上の協力試算での役割平均との差です。属性・チップ比較は別条件で、高レア・基礎ステ優先のチップ評価では味方が異なる場合があります。指定外の属性取得は最大5.4%。僅差の順位は参考値です。</p>
       <div class="grid-3" style="margin:10px 0;">
         <div class="stat-kpi"><div class="k">2属性比較の上位（各500試合）</div><div class="v" style="font-size:0.88rem;color:var(--gold);">${c.attr}</div></div>
         <div class="stat-kpi"><div class="k">未知の形態 最優先</div><div class="v" style="font-size:0.95rem;color:var(--purple);">${c.uf}</div></div>
